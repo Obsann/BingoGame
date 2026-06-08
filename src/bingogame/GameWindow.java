@@ -26,23 +26,23 @@ import java.util.Set;
  */
 public class GameWindow {
 
-    // ── Modern Dark Palette ──
-    private static final Color BG_DARK = new Color(18, 18, 18);
-    private static final Color BG_PANEL = new Color(30, 30, 30);
-    private static final Color BG_CELL = new Color(42, 42, 42);
-    private static final Color ACCENT_CYAN = new Color(0, 210, 255);
-    private static final Color ACCENT_BLUE = new Color(10, 147, 150);
-    private static final Color COLOR_GREEN = new Color(0, 230, 118);
-    private static final Color COLOR_RED = new Color(255, 23, 68);
-    private static final Color COLOR_MAGENTA = new Color(224, 64, 251);
-    private static final Color TEXT_PRIMARY = new Color(240, 240, 240);
-    private static final Color TEXT_MUTED = new Color(170, 170, 170);
+    // ── Welcoming Light Theme Palette ──
+    private static final Color BG_DARK = new Color(243, 244, 246);      // Light warm gray container background
+    private static final Color BG_PANEL = new Color(255, 255, 255);     // Clean pure white panel card
+    private static final Color BG_CELL = new Color(229, 231, 235);      // Soft gray for unmarked numbers
+    private static final Color ACCENT_CYAN = new Color(13, 148, 136);    // Warm teal for header accent
+    private static final Color ACCENT_BLUE = new Color(37, 99, 235);     // Friendly Royal Blue for actions
+    private static final Color COLOR_GREEN = new Color(16, 185, 129);    // Bright emerald green for correct marks
+    private static final Color COLOR_RED = new Color(239, 68, 68);       // Crisp coral red for wrong marks/errors
+    private static final Color COLOR_MAGENTA = new Color(217, 70, 239);   // Bright magenta for FREE cells
+    private static final Color TEXT_PRIMARY = new Color(17, 24, 39);     // High contrast dark charcoal for primary text
+    private static final Color TEXT_MUTED = new Color(75, 85, 99);       // Balanced slate grey for subtext
 
     private static final Font FONT_TITLE = new Font("Segoe UI", Font.BOLD, 48);
     private static final Font FONT_SUBTITLE = new Font("Segoe UI", Font.PLAIN, 18);
     private static final Font FONT_HEADER = new Font("Segoe UI", Font.BOLD, 20);
     private static final Font FONT_BODY = new Font("Segoe UI", Font.PLAIN, 14);
-    private static final Font FONT_BALL = new Font("Segoe UI", Font.BOLD, 36);
+    private static final Font FONT_BALL = new Font("Segoe UI", Font.BOLD, 42);
 
     private JFrame frame;
     private JPanel mainContainer;
@@ -171,7 +171,7 @@ public class GameWindow {
         nameInputField.setForeground(TEXT_PRIMARY);
         nameInputField.setCaretColor(TEXT_PRIMARY);
         nameInputField.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(BG_CELL, 2, true),
+                new LineBorder(new Color(209, 213, 219), 1, true),
                 new EmptyBorder(8, 12, 8, 12)
         ));
         gbc.gridx = 1;
@@ -214,7 +214,7 @@ public class GameWindow {
         JButton startBtn = new JButton("CONTINUE");
         startBtn.setFont(FONT_HEADER);
         startBtn.setBackground(ACCENT_BLUE);
-        startBtn.setForeground(TEXT_PRIMARY);
+        startBtn.setForeground(Color.BLACK);
         startBtn.setFocusPainted(false);
         startBtn.setBorder(new EmptyBorder(12, 30, 12, 30));
         startBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -289,7 +289,7 @@ public class GameWindow {
                     freeField.setHorizontalAlignment(JTextField.CENTER);
                     freeField.setFont(new Font("Segoe UI", Font.BOLD, 14));
                     freeField.setBackground(COLOR_MAGENTA);
-                    freeField.setForeground(TEXT_PRIMARY);
+                    freeField.setForeground(Color.WHITE);
                     freeField.setEnabled(false);
                     freeField.setEditable(false);
                     gridPanel.add(freeField);
@@ -301,7 +301,7 @@ public class GameWindow {
                     cellField.setBackground(BG_PANEL);
                     cellField.setForeground(TEXT_PRIMARY);
                     cellField.setCaretColor(TEXT_PRIMARY);
-                    cellField.setBorder(new LineBorder(BG_CELL, 1, true));
+                    cellField.setBorder(new LineBorder(new Color(209, 213, 219), 1, true));
                     gridPanel.add(cellField);
                     setupFields[r][c] = cellField;
                 }
@@ -324,24 +324,36 @@ public class GameWindow {
         JButton backBtn = new JButton("BACK");
         backBtn.setFont(FONT_BODY);
         backBtn.setBackground(BG_PANEL);
-        backBtn.setForeground(TEXT_PRIMARY);
+        backBtn.setForeground(Color.BLACK);
         backBtn.setFocusPainted(false);
+        backBtn.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(209, 213, 219), 1, true),
+                new EmptyBorder(8, 20, 8, 20)
+        ));
         backBtn.addActionListener(e -> cardLayout.show(mainContainer, "WELCOME"));
         buttonPanel.add(backBtn);
 
         JButton autoFillBtn = new JButton("AUTOFILL");
         autoFillBtn.setFont(FONT_BODY);
         autoFillBtn.setBackground(BG_PANEL);
-        autoFillBtn.setForeground(ACCENT_CYAN);
+        autoFillBtn.setForeground(Color.BLACK);
         autoFillBtn.setFocusPainted(false);
+        autoFillBtn.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(209, 213, 219), 1, true),
+                new EmptyBorder(8, 20, 8, 20)
+        ));
         autoFillBtn.addActionListener(e -> autoFillCustomCard());
         buttonPanel.add(autoFillBtn);
 
         JButton confirmBtn = new JButton("START GAME");
         confirmBtn.setFont(FONT_BODY);
         confirmBtn.setBackground(COLOR_GREEN);
-        confirmBtn.setForeground(BG_DARK);
+        confirmBtn.setForeground(Color.BLACK);
         confirmBtn.setFocusPainted(false);
+        confirmBtn.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(COLOR_GREEN.darker(), 1, true),
+                new EmptyBorder(8, 24, 8, 24)
+        ));
         confirmBtn.addActionListener(e -> validateAndStartGame());
         buttonPanel.add(confirmBtn);
 
@@ -372,7 +384,7 @@ public class GameWindow {
                 if (!(r == 2 && c == 2)) {
                     setupFields[r][c].setText(String.valueOf(tempCard.getNumber(r, c)));
                     setupFields[r][c].setBackground(BG_PANEL);
-                    setupFields[r][c].setBorder(new LineBorder(BG_CELL, 1, true));
+                    setupFields[r][c].setBorder(new LineBorder(new Color(209, 213, 219), 1, true));
                 }
             }
         }
@@ -389,7 +401,8 @@ public class GameWindow {
             for (int c = 0; c < 5; c++) {
                 if (!(r == 2 && c == 2)) {
                     setupFields[r][c].setBackground(BG_PANEL);
-                    setupFields[r][c].setBorder(new LineBorder(BG_CELL, 1, true));
+                    setupFields[r][c].setForeground(TEXT_PRIMARY);
+                    setupFields[r][c].setBorder(new LineBorder(new Color(209, 213, 219), 1, true));
                 }
             }
         }
@@ -407,7 +420,8 @@ public class GameWindow {
 
                 String text = setupFields[r][c].getText().trim();
                 if (text.isEmpty()) {
-                    setupFields[r][c].setBackground(new Color(60, 20, 20));
+                    setupFields[r][c].setBackground(new Color(254, 226, 226));
+                    setupFields[r][c].setForeground(new Color(153, 27, 27));
                     setupFields[r][c].setBorder(new LineBorder(COLOR_RED, 1, true));
                     setupErrorLabel.setText("All cells must contain a number!");
                     hasError = true;
@@ -417,12 +431,14 @@ public class GameWindow {
                 try {
                     int val = Integer.parseInt(text);
                     if (val < minVal || val > maxVal) {
-                        setupFields[r][c].setBackground(new Color(60, 20, 20));
+                        setupFields[r][c].setBackground(new Color(254, 226, 226));
+                        setupFields[r][c].setForeground(new Color(153, 27, 27));
                         setupFields[r][c].setBorder(new LineBorder(COLOR_RED, 1, true));
                         setupErrorLabel.setText(String.format("Column %s numbers must be between %d and %d!", colName, minVal, maxVal));
                         hasError = true;
                     } else if (duplicatesCheck.contains(val)) {
-                        setupFields[r][c].setBackground(new Color(60, 20, 20));
+                        setupFields[r][c].setBackground(new Color(254, 226, 226));
+                        setupFields[r][c].setForeground(new Color(153, 27, 27));
                         setupFields[r][c].setBorder(new LineBorder(COLOR_RED, 1, true));
                         setupErrorLabel.setText("Duplicate number found: " + val);
                         hasError = true;
@@ -431,7 +447,8 @@ public class GameWindow {
                         duplicatesCheck.add(val);
                     }
                 } catch (NumberFormatException ex) {
-                    setupFields[r][c].setBackground(new Color(60, 20, 20));
+                    setupFields[r][c].setBackground(new Color(254, 226, 226));
+                    setupFields[r][c].setForeground(new Color(153, 27, 27));
                     setupFields[r][c].setBorder(new LineBorder(COLOR_RED, 1, true));
                     setupErrorLabel.setText("Numbers must be valid integers!");
                     hasError = true;
@@ -506,7 +523,7 @@ public class GameWindow {
                 btn.setBackground(BG_CELL);
                 btn.setForeground(TEXT_PRIMARY);
                 btn.setFocusPainted(false);
-                btn.setBorder(new LineBorder(BG_DARK, 1));
+                btn.setBorder(new LineBorder(new Color(209, 213, 219), 1));
                 btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
                 btn.addActionListener(e -> handleCardButtonClick(row, col));
@@ -550,7 +567,7 @@ public class GameWindow {
         // 5-second countdown progress bar
         timerProgressBar = new JProgressBar(0, TIMER_DURATION_MS);
         timerProgressBar.setValue(TIMER_DURATION_MS);
-        timerProgressBar.setForeground(ACCENT_CYAN);
+        timerProgressBar.setForeground(ACCENT_BLUE);
         timerProgressBar.setBackground(BG_CELL);
         timerProgressBar.setBorderPainted(false);
         timerProgressBar.setPreferredSize(new Dimension(200, 8));
@@ -581,7 +598,7 @@ public class GameWindow {
             for (int c = 0; c < 5; c++) {
                 JPanel miniCell = new JPanel();
                 miniCell.setBackground(BG_CELL);
-                miniCell.setBorder(new LineBorder(BG_DARK, 1));
+                miniCell.setBorder(new LineBorder(new Color(220, 224, 230), 1));
                 miniCell.setPreferredSize(new Dimension(25, 25));
                 miniGrid.add(miniCell);
                 cpuCardMiniCells[r][c] = miniCell;
@@ -634,7 +651,7 @@ public class GameWindow {
 
         autoPlayToggleButton = new JButton("START AUTO-PLAY");
         autoPlayToggleButton.setBackground(ACCENT_BLUE);
-        autoPlayToggleButton.setForeground(TEXT_PRIMARY);
+        autoPlayToggleButton.setForeground(Color.BLACK);
         autoPlayToggleButton.setFocusPainted(false);
         autoPlayToggleButton.setFont(new Font("Segoe UI", Font.BOLD, 12));
         autoPlayToggleButton.addActionListener(e -> toggleAutoPlay());
@@ -642,15 +659,19 @@ public class GameWindow {
 
         callNextButton = new JButton("CALL NEXT");
         callNextButton.setBackground(BG_PANEL);
-        callNextButton.setForeground(TEXT_PRIMARY);
+        callNextButton.setForeground(Color.BLACK);
         callNextButton.setFocusPainted(false);
         callNextButton.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        callNextButton.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(new Color(209, 213, 219), 1, true),
+                new EmptyBorder(6, 12, 6, 12)
+        ));
         callNextButton.addActionListener(e -> drawNextNumber());
         actionBtnGrid.add(callNextButton);
 
         JButton quitBtn = new JButton("QUIT GAME");
         quitBtn.setBackground(COLOR_RED);
-        quitBtn.setForeground(BG_DARK);
+        quitBtn.setForeground(Color.BLACK);
         quitBtn.setFocusPainted(false);
         quitBtn.setFont(new Font("Segoe UI", Font.BOLD, 12));
         quitBtn.addActionListener(e -> quitGameToMenu());
@@ -702,6 +723,7 @@ public class GameWindow {
         historyListModel.clear();
         autoPlayToggleButton.setText("START AUTO-PLAY");
         autoPlayToggleButton.setBackground(ACCENT_BLUE);
+        autoPlayToggleButton.setForeground(Color.BLACK);
         callNextButton.setEnabled(true);
 
         // Draw cards to GUI panels
@@ -721,7 +743,7 @@ public class GameWindow {
                 if (r == 2 && c == 2) {
                     humanCardButtons[r][c].setText("FREE");
                     humanCardButtons[r][c].setBackground(COLOR_MAGENTA);
-                    humanCardButtons[r][c].setForeground(TEXT_PRIMARY);
+                    humanCardButtons[r][c].setForeground(Color.BLACK);
                     humanCardButtons[r][c].setEnabled(false);
                 } else {
                     int val = hCard.getNumber(r, c);
@@ -730,10 +752,10 @@ public class GameWindow {
 
                     if (hCard.isMarked(r, c)) {
                         humanCardButtons[r][c].setBackground(COLOR_GREEN);
-                        humanCardButtons[r][c].setForeground(BG_DARK);
+                        humanCardButtons[r][c].setForeground(Color.BLACK);
                     } else {
                         humanCardButtons[r][c].setBackground(BG_CELL);
-                        humanCardButtons[r][c].setForeground(TEXT_PRIMARY);
+                        humanCardButtons[r][c].setForeground(Color.BLACK);
                     }
                 }
 
@@ -754,13 +776,13 @@ public class GameWindow {
         if (isAutoCallActive) {
             autoPlayToggleButton.setText("PAUSE AUTO-PLAY");
             autoPlayToggleButton.setBackground(COLOR_RED);
-            autoPlayToggleButton.setForeground(TEXT_PRIMARY);
+            autoPlayToggleButton.setForeground(Color.BLACK);
             callNextButton.setEnabled(false);
             autoCallTimer.start();
         } else {
             autoPlayToggleButton.setText("START AUTO-PLAY");
             autoPlayToggleButton.setBackground(ACCENT_BLUE);
-            autoPlayToggleButton.setForeground(TEXT_PRIMARY);
+            autoPlayToggleButton.setForeground(Color.BLACK);
             callNextButton.setEnabled(true);
             autoCallTimer.stop();
         }
@@ -811,7 +833,7 @@ public class GameWindow {
             // Correct mark!
             hCard.markNumber(cellVal);
             humanCardButtons[r][c].setBackground(COLOR_GREEN);
-            humanCardButtons[r][c].setForeground(BG_DARK);
+            humanCardButtons[r][c].setForeground(Color.BLACK);
             statusLogLabel.setText("Successfully marked " + cellVal + "!");
             statusLogLabel.setForeground(COLOR_GREEN);
 
@@ -821,7 +843,7 @@ public class GameWindow {
             // Incorrect mark attempt
             JButton btn = humanCardButtons[r][c];
             btn.setBackground(COLOR_RED);
-            btn.setForeground(TEXT_PRIMARY);
+            btn.setForeground(Color.BLACK);
             statusLogLabel.setText(cellVal + " has not been drawn yet!");
             statusLogLabel.setForeground(COLOR_RED);
 
@@ -831,7 +853,7 @@ public class GameWindow {
                 public void actionPerformed(ActionEvent e) {
                     if (!hCard.isMarked(r, c)) {
                         btn.setBackground(BG_CELL);
-                        btn.setForeground(TEXT_PRIMARY);
+                        btn.setForeground(Color.BLACK);
                     }
                 }
             });
